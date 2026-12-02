@@ -7,6 +7,30 @@
 /* Fonts are self-hosted with next/font (lib/fonts.js); _app sets
    --font-display (Fraunces) and --font-body (Raleway). */
 
+/* Fallbacks shown until each web font arrives, sized to take up the
+   same room so the swap doesn't move the page. Arial and Times New
+   Roman cover Windows, macOS and iOS; Liberation (most Linux desktops)
+   and Arimo/Tinos (ChromeOS) have the same metrics, so they share the
+   numbers. The numbers are the ones next/font works out for these two
+   font files against Arial and Times New Roman. */
+@font-face {
+  font-family: "Raleway Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 105.09%;
+  ascent-override: 89.45%;
+  descent-override: 22.27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 119.81%;
+  ascent-override: 81.63%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* surfaces */
   --cream: #faf5ee;
